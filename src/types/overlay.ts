@@ -240,6 +240,7 @@ export type AlertProps = Omit<OverlayProps, 'onDismiss'> &
     buttonProps?: Omit<ThemedButtonProps, 'onPress' | 'text'>;
     /** Callback invoked when the alert is dismissed */
     onDismiss?: OverlayOnDismiss<OverlayDismissAlertResult>;
+    animated?: boolean;
   };
 
 /**

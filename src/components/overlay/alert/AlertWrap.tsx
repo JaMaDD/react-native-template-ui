@@ -29,9 +29,10 @@ const AlertWrap: FC<
       | 'title'
       | 'description'
       | 'buttons'
+      | 'animated'
       | 'dismissible'
+      | 'visible'
     > & {
-      visible: boolean;
       showSharedVal: AnimationSharedValue;
     }
   >
@@ -41,6 +42,7 @@ const AlertWrap: FC<
   title,
   description,
   buttons,
+  animated,
   dismissible,
   visible,
   showSharedVal,
@@ -61,12 +63,14 @@ const AlertWrap: FC<
 
     if (customShowAnimation) {
       customShowAnimation(showSharedVal, 1);
-    } else {
+    } else if (animated) {
       updateSharedValWithSpring(showSharedVal as SharedValue<number>, 1, {
         stiffness: 1800,
         damping: 200,
         mass: 20,
       });
+    } else {
+      showSharedVal.set(1);
     }
   }, [
     customShowAnimation,
@@ -90,6 +94,7 @@ const AlertWrap: FC<
       visible={visible}
       onDismiss={modalOnDismiss}
       dismissible={dismissible}
+      animationType={animated ? 'fade' : 'none'}
     >
       <AnimatedThemedView
         width={overlayMaxWidthPercent}

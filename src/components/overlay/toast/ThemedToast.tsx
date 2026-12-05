@@ -89,9 +89,9 @@ const ThemedToast: FC<ThemedToastProps> = ({
     }
 
     return {
-      opacity: showSharedVal.value,
+      opacity: showSharedVal.get(),
       transform: [
-        { translateY: interpolate(showSharedVal.value, [0, 1], [outputY, 0]) },
+        { translateY: interpolate(showSharedVal.get(), [0, 1], [outputY, 0]) },
       ],
     };
   }, [type, showSharedVal, paddingTop, paddingBottom]);

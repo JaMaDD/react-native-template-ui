@@ -44,6 +44,7 @@ const Alert: FC<AlertProps> = ({
   buttonsWrapProps,
   buttonProps,
   onDismiss,
+  animated = true,
   dismissible,
   visible = true,
 }) => {
@@ -85,6 +86,7 @@ const Alert: FC<AlertProps> = ({
         title={title}
         description={description}
         buttons={buttons}
+        animated={animated}
         dismissible={dismissible}
         visible={alertVisible}
         showSharedVal={showSharedVal}

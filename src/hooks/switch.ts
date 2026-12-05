@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   interpolate,
   interpolateColor,
   useAnimatedStyle,
-  type SharedValue,
 } from 'react-native-reanimated';
 import type { PressableOnPress } from '../types/button';
 import type { AnimationValue } from '../types/reanimated';
