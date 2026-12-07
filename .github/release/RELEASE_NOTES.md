@@ -1,4 +1,3 @@
 ## What's Changed
 
-- feat: added support for React Native 0.88
-- feat: added animated support for Alert
+- bugfix: updated dependencies for reseting ThemedAccordion opened state to prevent reopening ThemedAccordion when the title text is changing
