@@ -90,10 +90,7 @@ const ThemedAccordion: FC<ThemedAccordionProps> = ({
     0,
     recyclingStateDeps
   );
-  const [opened, setOpened] = useRecyclingState(defaultOpened, [
-    ...recyclingStateDeps,
-    defaultOpened,
-  ]);
+  const [opened, setOpened] = useRecyclingState(defaultOpened, [defaultOpened]);
   useLayoutEffect(() => {
     const headerBounds = headerRef.current?.getBoundingClientRect();
     if (headerBounds) {
