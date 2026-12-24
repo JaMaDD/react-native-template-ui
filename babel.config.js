@@ -1,3 +1,10 @@
+/** @type {import('react-native-worklets/plugin-oxc').PluginOptions} */
+const workletsPluginOptions = {
+  importForwarding: {
+    moduleNames: [],
+  },
+};
+
 module.exports = {
   overrides: [
     {
@@ -9,5 +16,8 @@ module.exports = {
       presets: ['module:@react-native/babel-preset'],
     },
   ],
-  plugins: ['babel-plugin-react-compiler', 'react-native-worklets/plugin'],
+  plugins: [
+    'babel-plugin-react-compiler',
+    ['react-native-worklets/plugin-oxc/babel', workletsPluginOptions],
+  ],
 };

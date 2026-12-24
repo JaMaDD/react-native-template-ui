@@ -126,6 +126,7 @@ const ActionSheetHeader: FC<ActionSheetHeaderProps> = ({
           ref={headerViewRef}
           padding={actionSheetHeaderPaddingKey}
           borderBottomWidth={BorderSize.S}
+          borderColor={'separator'}
           gap={actionSheetHeaderPaddingKey}
           {...headerWrapProps}
         >
